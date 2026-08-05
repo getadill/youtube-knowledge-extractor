@@ -10,11 +10,20 @@ venv/
 .env
 .env.*
 
+# Private input links
+youtube_links.txt
+utube_links.txt
+
 # Local tooling caches
 .pytest_cache/
 .mypy_cache/
 
 # Generated runtime outputs
+extraction_progress.json
+transcript_knowledge_base.json
+transcript_training_dataset.jsonl
+
+# Backward-compatible ignores for legacy output names
 processing_progress.json
 business_knowledge_base.json
 training_data.jsonl

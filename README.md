@@ -4,7 +4,7 @@ Automated YouTube transcript extraction pipeline using yt-dlp and YouTube APIs t
 
 ## What this project does
 
-- Reads YouTube links from `utube_links.txt`
+- Reads YouTube links from `youtube_links.txt` (private/local)
 - Extracts video metadata and transcript text
 - Writes a structured JSON knowledge base
 - Writes JSONL training-ready records
@@ -15,10 +15,10 @@ Automated YouTube transcript extraction pipeline using yt-dlp and YouTube APIs t
 - `extraction_scrap.py`: main extraction pipeline
 - `cleanup_links.py`: link loader and sanitizer
 - `inspect_yta.py`: helper script for inspecting youtube-transcript-api behavior
-- `utube_links.txt`: input list of YouTube URLs
-- `business_knowledge_base.json`: generated structured output
-- `training_data.jsonl`: generated training records
-- `processing_progress.json`: generated resume/progress state
+- `youtube_links.txt`: private input list of YouTube URLs (ignored by git)
+- `transcript_knowledge_base.json`: generated structured output
+- `transcript_training_dataset.jsonl`: generated training records
+- `extraction_progress.json`: generated resume/progress state
 
 ## Requirements
 
@@ -38,6 +38,10 @@ Create a `.env` file in the project root:
 ```env
 YOUTUBE_API_KEY=your_api_key_here
 ```
+
+### How to get a YouTube Data API key
+
+Add your exact key-generation steps here (you said you will share them, and I can insert them verbatim in a follow-up commit).
 
 Optional proxy variables (if needed):
 
@@ -61,7 +65,7 @@ python extraction_scrap.py --limit 25
 ## Output behavior
 
 - Results are written incrementally during processing.
-- If interrupted, the script resumes using `processing_progress.json`.
+- If interrupted, the script resumes using `extraction_progress.json`.
 - Successful records are labeled `SUCCESS`.
 - Failed records are labeled `FAILED` with error details.
 
@@ -72,6 +76,7 @@ The repository ignores local/generated artifacts through `.gitignore`, including
 - `.env`
 - `.venv/`
 - `__pycache__/`
-- `business_knowledge_base.json`
-- `processing_progress.json`
-- `training_data.jsonl`
+- `youtube_links.txt`
+- `transcript_knowledge_base.json`
+- `extraction_progress.json`
+- `transcript_training_dataset.jsonl`

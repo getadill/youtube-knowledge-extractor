@@ -18,7 +18,10 @@ load_dotenv(Path(__file__).with_name(".env"))
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY", "").strip()
 REQUEST_DELAY_SECONDS = 0.5
-PROGRESS_FILE = os.path.join(SCRIPT_DIR, "processing_progress.json")
+LINKS_FILE = os.path.join(SCRIPT_DIR, "youtube_links.txt")
+PROGRESS_FILE = os.path.join(SCRIPT_DIR, "extraction_progress.json")
+KNOWLEDGE_BASE_FILE = os.path.join(SCRIPT_DIR, "transcript_knowledge_base.json")
+TRAINING_DATA_FILE = os.path.join(SCRIPT_DIR, "transcript_training_dataset.jsonl")
 
 
 def clean_caption_text(raw_text: str) -> str:
@@ -129,10 +132,10 @@ def extract_transcript_with_yt_dlp(video_id: str):
     return None
 
 
-raw_links = load_clean_links(os.path.join(SCRIPT_DIR, "utube_links.txt"))
+raw_links = load_clean_links(LINKS_FILE)
 
 if not raw_links:
-    raise SystemExit("No valid links were found in utube_links.txt")
+    raise SystemExit("No valid links were found in youtube_links.txt")
 
 
 def load_progress_state(progress_path: str, total_links: int):
@@ -243,7 +246,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--limit":
         raise SystemExit("Usage: python extraction_scrap.py --limit <number>")
     limit = int(sys.argv[2])
 
-output_file = os.path.join(SCRIPT_DIR, "business_knowledge_base.json")
+output_file = KNOWLEDGE_BASE_FILE
 dataset_by_index = load_existing_dataset(output_file, len(raw_links))
 
 start_index, completed_count = load_progress_state(PROGRESS_FILE, len(raw_links))
@@ -311,7 +314,7 @@ for offset, item in enumerate(links_to_process):
         completed_count += 1
         save_progress_state(PROGRESS_FILE, completed_count, current_index + 1, len(raw_links))
         write_results(output_file, dataset_by_index, len(raw_links))
-        write_training_data(os.path.join(SCRIPT_DIR, "training_data.jsonl"), dataset_by_index, len(raw_links))
+        write_training_data(TRAINING_DATA_FILE, dataset_by_index, len(raw_links))
 
     except TranscriptsDisabled:
         error_msg = "ERROR: Transcripts are disabled for this video."
@@ -386,7 +389,7 @@ for offset, item in enumerate(links_to_process):
             time.sleep(REQUEST_DELAY_SECONDS)
 
 write_results(output_file, dataset_by_index, len(raw_links))
-write_training_data(os.path.join(SCRIPT_DIR, "training_data.jsonl"), dataset_by_index, len(raw_links))
+write_training_data(TRAINING_DATA_FILE, dataset_by_index, len(raw_links))
 
 success_count = sum(1 for item in dataset_by_index.values() if item.get("status") == "SUCCESS")
 failed_count = sum(1 for item in dataset_by_index.values() if item.get("status") == "FAILED")
