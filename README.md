@@ -41,7 +41,34 @@ YOUTUBE_API_KEY=your_api_key_here
 
 ### How to get a YouTube Data API key
 
-Add your exact key-generation steps here (you said you will share them, and I can insert them verbatim in a follow-up commit).
+1. Set up a Google account
+	- Go to https://console.cloud.google.com/.
+	- If you do not have a Google account, click Create account and complete registration.
+	- If you already have one, sign in.
+
+2. Create a Google Cloud project
+	- In Google Cloud Console, click the Project Dropdown near the top-left (next to the Google Cloud logo).
+	- Click New Project in the top-right of the project modal.
+	- Enter a project name (for example: YouTube Data Extractor), then click Create.
+
+3. Enable YouTube Data API v3
+	- In the left sidebar, open APIs & Services > Library.
+	- Search for YouTube Data API v3.
+	- Select YouTube Data API v3 from the results.
+	- Click Enable.
+
+4. Generate an API key
+	- Open APIs & Services > Credentials.
+	- Click + Create Credentials.
+	- Select API key.
+	- Copy the generated key.
+
+5. Save the key in your local environment file
+	- In the project root, create or edit the .env file and add:
+
+```env
+YOUTUBE_API_KEY=your_api_key_here
+```
 
 Optional proxy variables (if needed):
 
